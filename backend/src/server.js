@@ -1,7 +1,10 @@
 const express = require('express');
 const cors = require('cors');
+
 const authRoutes = require('./routes/authRoutes');
 const calculoRoutes = require('./routes/calculoRoutes');
+
+const globalErrorHandler = require('./utils/handler/globalErrorHandler');
 
 const app = express();
 const PORT = process.env.BACKEND_PORT || 3000;
@@ -13,12 +16,14 @@ app.use('/auth', authRoutes);
 app.use('/calculos', calculoRoutes);
 
 app.get('/', (req, res) => {
-  res.json({ 
-    status: "Sucesso",
-    message: "Backend da Calculadora NAF rodando com Express no Docker!" 
-  });
+    res.json({
+        status: "Sucesso",
+        message: "Backend da Calculadora NAF rodando com Express no Docker!"
+    });
 });
 
+app.use(globalErrorHandler);
+
 app.listen(PORT, () => {
-  console.log(`Servidor Express rodando na porta ${PORT}`);
+    console.log(`Servidor Express rodando na porta ${PORT}`);
 });

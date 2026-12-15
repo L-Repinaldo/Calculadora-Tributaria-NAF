@@ -4,7 +4,8 @@
   "description": "Backend em Node.js para a Calculadora Tributária NAF",
   "main": "src/server.js",
   "scripts": {
-    "start": "nodemon -L src/server.js"
+    "start": "nodemon -L src/server.js",
+    "seed": "node prisma/seed.js"
   },
   "dependencies": {
     "@prisma/client": "^5.11.0",

@@ -15,6 +15,19 @@ Esta pasta contém o servidor backend (API REST) da Calculadora Tributária, res
   * **Pessoa Jurídica:** Apuração do Simples Nacional considerando Anexo IV (Advocacia) e Anexo III com Fator R ativo (Psicologia/Arquitetura), somado ao recolhimento obrigatório do INSS sobre pró-labore baseado no salário mínimo vigente de 2026 ($R\$\,1.621,00$).
 * **Histórico:** Salvamento automático e consulta de simulações tributárias atreladas de forma relacional ao ID do usuário autenticado.
 
+## 📚 Documentação da API (Swagger)
+A API possui documentação interativa disponível através do Swagger/OpenAPI.
+
+### Acessar a documentação
+Após iniciar o servidor, acesse:
+http://localhost:3000/api-docs
+
+### Funcionalidades
+- Visualizar todos os endpoints disponíveis
+- Testar requisições diretamente pelo navegador
+- Ver schemas de requisição e resposta
+- Explorar exemplos de dados
+
 ## 🚀 Execução Local (Desenvolvimento Isolado)
 Se houver a necessidade de rodar o servidor Express isoladamente fora do Docker local:
 

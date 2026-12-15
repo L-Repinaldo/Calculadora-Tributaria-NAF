@@ -33,3 +33,28 @@ model Calculo {
 
   @@map("calculos")
 }
+
+model Profissao {
+  id         String   @id @default(uuid())
+  slug       String   @unique
+  nome       String
+  usaFatorR  Boolean  @default(false)
+  ativo      Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("profissoes")
+}
+
+model ParametroTributario {
+  id           String   @id @default(uuid())
+  ano          Int      @unique
+  faixasIrpf   Json
+  aliquotasPj  Json
+  parametrosPf Json
+  parametrosPj Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("parametros_tributarios")
+}

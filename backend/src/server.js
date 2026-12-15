@@ -3,6 +3,7 @@ const cors = require('cors');
 
 const authRoutes = require('./routes/authRoutes');
 const calculoRoutes = require('./routes/calculoRoutes');
+const parametroRoutes = require('./routes/parametroRoutes');
 const simulacaoRoutes = require('./routes/simulacaoRoutes');
 
 const globalErrorHandler = require('./utils/handler/globalErrorHandler');
@@ -15,6 +16,7 @@ app.use(express.json());
 
 app.use('/auth', authRoutes);
 app.use('/calculos', calculoRoutes);
+app.use('/api', parametroRoutes);
 app.use('/api/simulacoes', simulacaoRoutes);
 
 app.get('/', (req, res) => {
